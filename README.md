@@ -1,41 +1,45 @@
-# YGV Landing Page
+# React + TypeScript + Vite
 
-Landing page built with React, TypeScript, Vite, Tailwind CSS, shadcn/ui, and Motion.
+This project uses the React plugin for Vite to provide Fast Refresh during
+development. It is built with TypeScript and configured with ESLint.
 
-## Requirements
+## Getting Started
 
-- Node.js 20.19 or newer
-- npm
-
-## Development
+Requirements: Node.js 20.19 or newer and npm.
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Validation
+Vite prints the local development URL in the terminal.
+
+## Available Scripts
 
 ```bash
-npm run lint
-npm run build
+npm run dev      # Start the development server
+npm run lint     # Run ESLint
+npm run build    # Type-check and create a production build
+npm run preview  # Preview the production build locally
 ```
 
-## UI components and animation
+## Project UI
 
-Add shadcn/ui components as needed:
+Tailwind CSS v4 is integrated through the Vite plugin. Add shadcn/ui components
+when needed:
 
 ```bash
 npx shadcn@latest add card
 ```
 
-Motion is available from `motion/react`:
+Motion is available for React animations:
 
 ```tsx
 import { motion } from "motion/react"
 ```
 
-## Deploy to Vercel
+## Deployment
 
-Import the Git repository into Vercel. Vercel detects Vite automatically; the
-production build command is `npm run build`, and the output directory is `dist`.
+This Vite app can be deployed to Vercel by importing its Git repository.
+Vercel detects Vite automatically. The build command is `npm run build`, and
+the output directory is `dist`.
