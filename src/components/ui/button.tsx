@@ -1,46 +1,22 @@
-import { Button as ButtonPrimitive } from "@base-ui/react/button"
-import "./button.css"
+import { Button as ButtonPrimitive } from '@base-ui/react/button'
+import { cva, type VariantProps } from 'class-variance-authority'
+import { cn } from '@/lib/utils'
 
-type ButtonVariant =
-  | "default"
-  | "outline"
-  | "secondary"
-  | "ghost"
-  | "destructive"
-  | "link"
+// eslint-disable-next-line react-refresh/only-export-components
+export const buttonVariants = cva(
+  'inline-flex items-center justify-center gap-2 rounded-full text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+  {
+    variants: {
+      variant: {
+        default: 'bg-primary text-primary-foreground hover:bg-primary/85',
+        outline: 'border border-border hover:bg-card',
+      },
+      size: { default: 'h-9 px-4', lg: 'h-12 px-6' },
+    },
+    defaultVariants: { variant: 'default', size: 'default' },
+  },
+)
 
-type ButtonSize =
-  | "default"
-  | "xs"
-  | "sm"
-  | "lg"
-  | "icon"
-  | "icon-xs"
-  | "icon-sm"
-  | "icon-lg"
-
-type ButtonProps = ButtonPrimitive.Props & {
-  variant?: ButtonVariant
-  size?: ButtonSize
+export function Button({ className, variant, size, ...props }: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
+  return <ButtonPrimitive className={cn(buttonVariants({ variant, size }), className)} {...props} />
 }
-
-function Button({
-  className,
-  variant = "default",
-  size = "default",
-  ...props
-}: ButtonProps) {
-  const classes = ["button", `button--${variant}`, `button--${size}`, className]
-    .filter(Boolean)
-    .join(" ")
-
-  return (
-    <ButtonPrimitive
-      data-slot="button"
-      className={classes}
-      {...props}
-    />
-  )
-}
-
-export { Button }
