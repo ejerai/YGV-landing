@@ -25,12 +25,8 @@ npm run preview  # Preview the production build locally
 
 ## Project UI
 
-Tailwind CSS v4 is integrated through the Vite plugin. Add shadcn/ui components
-when needed:
-
-```bash
-npx shadcn@latest add card
-```
+The reusable Button uses Base UI for accessible behavior and regular CSS for
+styling. Add new components under `src/components/ui` and style them with CSS.
 
 Motion is available for React animations:
 
