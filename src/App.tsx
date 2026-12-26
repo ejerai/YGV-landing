@@ -1,5 +1,5 @@
 import { Check } from 'lucide-react'
-import logo from './assets/logo.jpg'
+import logo from './assets/logo.svg'
 import { Faq } from './components/ui/accordion'
 import { buttonVariants } from './components/ui/button'
 import { Card } from './components/ui/card'
@@ -13,7 +13,7 @@ export default function App() {
     <>
       <header className="sticky top-0 z-10 border-b border-border bg-background/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 px-5 py-2">
-          <a href="#"><img src={logo} alt="YouthGrowth Ventures" className="h-11 mix-blend-screen" /></a>
+          <a href="#"><img src={logo} alt="YouthGrowth Ventures" className="h-11" /></a>
           <nav className="order-last flex w-full justify-between py-2 text-sm text-muted md:order-none md:w-auto md:gap-8">
             {nav.map(([label, id]) => <a key={id} href={`#${id}`} className="hover:text-foreground">{label}</a>)}
           </nav>
