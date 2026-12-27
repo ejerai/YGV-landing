@@ -1,115 +1,110 @@
+import { MotionConfig } from 'motion/react'
 import { Check } from 'lucide-react'
-import logo from './assets/logo.svg'
+import { Footer } from './components/Footer'
+import { Navbar } from './components/Navbar'
+import { Roles } from './components/Roles'
+import { Steps } from './components/Steps'
+import { Hero } from './components/Hero'
+import { Reveal } from './components/Reveal'
 import { Faq } from './components/ui/accordion'
 import { buttonVariants } from './components/ui/button'
 import { Card } from './components/ui/card'
-import { APPLY_URL, benefits, departments, faqs, steps } from './data'
+import { APPLY_URL, benefits, faqs, missions, pillars, values } from './data'
 
-const nav = [['Tentang', 'tentang'], ['Benefit', 'benefit'], ['Posisi', 'posisi'], ['Tahapan', 'tahapan'], ['FAQ', 'faq']]
 const apply = { href: APPLY_URL, target: '_blank', rel: 'noreferrer' }
 
 export default function App() {
   return (
-    <>
-      <header className="sticky top-0 z-10 border-b border-border bg-background/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 px-5 py-2">
-          <a href="#"><img src={logo} alt="YouthGrowth Ventures" className="h-11" /></a>
-          <nav className="order-last flex w-full justify-between py-2 text-sm text-muted md:order-none md:w-auto md:gap-8">
-            {nav.map(([label, id]) => <a key={id} href={`#${id}`} className="hover:text-foreground">{label}</a>)}
-          </nav>
-          <a {...apply} className={buttonVariants()}>Daftar</a>
-        </div>
-      </header>
+    <MotionConfig reducedMotion="user">
+      <Navbar />
 
       <main>
-        <section className="grid items-center gap-10 md:grid-cols-[1.2fr_1fr]">
-          <div>
-            <p className="mb-5 inline-block rounded-full border border-border px-4 py-1.5 text-sm text-primary">Paid internship, 100% Work From Home</p>
-            <h1 className="text-5xl font-semibold leading-[1.05] tracking-tight md:text-6xl">Magang dari rumah, bertumbuh lewat proyek nyata</h1>
-            <p className="mt-6 max-w-xl text-lg text-muted">Growthernship Batch #4 dari YouthGrowth Ventures untuk mahasiswa dan fresh graduate.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a {...apply} className={buttonVariants({ size: 'lg' })}>Daftar sekarang</a>
-              <a href="#posisi" className={buttonVariants({ size: 'lg', variant: 'outline' })}>Lihat posisi</a>
-            </div>
-          </div>
-          <div className="rounded-3xl bg-linear-to-b from-[#1b3a8f] to-[#14b87a] p-5">
-            <div className="grid gap-3">
-              {[['Kerja remote', 'WFH'], ['Pilihan posisi', '24'], ['Untuk kuliahmu', 'Konversi SKS']].map(([label, value]) => (
-                <Card key={label} className="bg-background/85">
-                  <p className="text-sm text-muted">{label}</p>
-                  <p className="mt-3 text-3xl font-semibold">{value}</p>
-                </Card>
-              ))}
-            </div>
+        <Hero />
+
+        <section id="tentang">
+          <Reveal className="text-center">
+            <h2>Lebih dari sekadar magang</h2>
+            <p className="mx-auto max-w-2xl text-lg text-muted">Growthernship adalah internship terstruktur 2 bulan secara Work From Home. Kamu tidak hanya mengerjakan tugas, tetapi juga belajar, berkembang, dan berkontribusi nyata.</p>
+          </Reveal>
+          <div className="mt-12 grid gap-4 md:grid-cols-4">
+            {pillars.map(([title, text], i) => (
+              <Reveal key={title} delay={i * 0.1} className="border-t-2 border-primary pt-5">
+                <h3 className="text-lg font-semibold">{title}</h3>
+                <p className="mt-2 text-sm text-muted">{text}</p>
+              </Reveal>
+            ))}
           </div>
         </section>
 
-        <section id="tentang" className="text-center">
-          <h2>Apa itu Growthernship?</h2>
-          <p className="mx-auto max-w-2xl text-lg text-muted">Program internship terstruktur di lingkungan kerja nyata. Kamu berkolaborasi dengan tim, memegang tanggung jawab sungguhan, dan belajar lewat praktik langsung, semuanya secara remote.</p>
-          <blockquote className="mx-auto mt-10 max-w-2xl border-t border-border pt-8">
-            “Growth is not just about gaining experience, but about bringing ideas to life.”
-            <footer className="mt-3 text-sm text-muted">Bima Satria One, Head of Event Management Specialist</footer>
-          </blockquote>
+        <section id="nilai">
+          <Reveal>
+            <h2>Cara kami bertumbuh: NOVA</h2>
+            <p className="mx-auto mb-10 max-w-2xl text-center text-muted">Visi kami: menjadi ekosistem pertumbuhan anak muda terbesar dan terpercaya untuk karier, kepemimpinan, dan dampak sosial.</p>
+          </Reveal>
+          {values.map(([letter, title, text], i) => (
+            <Reveal key={letter} delay={i * 0.08}>
+              <div className="group grid grid-cols-[4rem_1fr] items-center gap-4 border-t border-border py-6 md:grid-cols-[8rem_1fr_1fr]">
+                <span className="text-6xl font-bold text-white/15 transition-colors duration-500 group-hover:text-primary md:text-8xl">{letter}</span>
+                <h3 className="text-xl font-semibold transition-transform duration-500 group-hover:translate-x-3 md:text-2xl">{title}</h3>
+                <p className="col-start-2 text-muted md:col-start-3">{text}</p>
+              </div>
+            </Reveal>
+          ))}
+          <Reveal className="mt-10">
+            <h3 className="mb-4 text-center text-2xl font-bold">Misi kami</h3>
+            <ul className="grid gap-4 text-center text-sm text-muted md:grid-cols-3">
+              {missions.map((m) => <li key={m} className="rounded-2xl border border-border p-5">{m}</li>)}
+            </ul>
+          </Reveal>
         </section>
 
         <section id="benefit">
-          <h2>Yang kamu dapatkan</h2>
-          <div className="grid gap-4 md:grid-cols-3">
-            {benefits.map(({ title, items }) => (
-              <Card key={title}>
-                <h3 className="mb-5 text-lg font-semibold text-primary">{title}</h3>
-                <ul className="space-y-3 text-sm">
-                  {items.map((item) => <li key={item} className="flex gap-3"><Check className="size-4 shrink-0 text-primary" />{item}</li>)}
-                </ul>
-              </Card>
-            ))}
-          </div>
+          <Reveal>
+            <h2>Yang kamu dapatkan</h2>
+            <p className="mx-auto -mt-4 mb-10 max-w-2xl text-center text-muted">Goal kami: membantu kamu mencapai internship atau pekerjaan di perusahaan impianmu.</p>
+            <div className="grid gap-4 md:grid-cols-3">
+              {benefits.map(({ title, items }, i) => (
+                <Reveal key={title} delay={i * 0.12} className="transition-transform hover:-translate-y-1">
+                <Card className="h-full text-center">
+                  <h3 className="mb-5 text-lg font-semibold text-primary">{title}</h3>
+                  <ul className="space-y-3 text-sm">
+                    {items.map((item) => <li key={item} className="flex justify-center gap-3"><Check className="size-4 shrink-0 text-primary" />{item}</li>)}
+                  </ul>
+                </Card>
+                </Reveal>
+              ))}
+            </div>
+          </Reveal>
         </section>
 
         <section id="posisi">
-          <h2>Pilih posisimu</h2>
-          {departments.map(({ name, roles }) => (
-            <div key={name} className="grid gap-4 border-t border-border py-6 md:grid-cols-[14rem_1fr]">
-              <h3 className="font-semibold">{name}</h3>
-              <ul className="flex flex-wrap gap-2">
-                {roles.map((role) => <li key={role} className="rounded-full border border-border bg-card px-4 py-2 text-sm">{role}</li>)}
-              </ul>
-            </div>
-          ))}
+          <Reveal><h2>Temukan posisimu</h2></Reveal>
+          <Roles />
         </section>
 
-        <section id="tahapan">
-          <h2>Tahapan seleksi</h2>
-          <ol className="grid gap-4 md:grid-cols-5">
-            {steps.map(([title, text], i) => (
-              <li key={title} className="border-l-2 border-primary pl-4 md:border-l-0 md:border-t-2 md:pl-0 md:pt-4">
-                <span className="text-2xl font-semibold text-primary">{i + 1}</span>
-                <h3 className="mt-2 font-semibold">{title}</h3>
-                <p className="mt-1 text-sm text-muted">{text}</p>
-              </li>
-            ))}
-          </ol>
+        <section id="tahapan" className="max-w-none px-0">
+          <Reveal className="text-center"><h2>Perjalanan seleksimu</h2></Reveal>
+          <Steps />
         </section>
 
         <section id="faq" className="max-w-3xl">
-          <h2>Pertanyaan umum</h2>
-          <Faq items={faqs} />
+          <Reveal>
+            <h2>Pertanyaan umum</h2>
+            <Faq items={faqs} />
+          </Reveal>
         </section>
 
         <section>
-          <div className="rounded-3xl bg-linear-to-br from-[#1b3a8f] to-[#0e7c86] px-6 py-14 text-center">
-            <h2>Mulai perjalanan bertumbuhmu</h2>
-            <a {...apply} className={buttonVariants({ size: 'lg' })}>Daftar Growthernship</a>
-          </div>
+          <Reveal>
+            <div className="rounded-3xl bg-linear-to-br from-[#1b3a8f] to-[#0e7c86] px-6 py-14 text-center">
+              <h2>Mulai perjalanan bertumbuhmu</h2>
+              <a {...apply} className={buttonVariants({ size: 'lg' })}>Daftar Growthernship</a>
+            </div>
+          </Reveal>
         </section>
       </main>
 
-      <footer className="flex flex-wrap justify-center gap-6 border-t border-border px-5 py-8 text-sm text-muted">
-        <span>© 2026 YouthGrowth Ventures</span>
-        <a href="https://instagram.com/youthgrowth_ventures" target="_blank" rel="noreferrer">Instagram</a>
-        <a href="https://wa.me/6281930912683" target="_blank" rel="noreferrer">WhatsApp +62 819-3091-2683</a>
-      </footer>
-    </>
+      <Footer />
+    </MotionConfig>
   )
 }
