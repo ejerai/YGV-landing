@@ -2,6 +2,7 @@ import { MotionConfig } from 'motion/react'
 import { Check } from 'lucide-react'
 import { Footer } from './components/Footer'
 import { Navbar } from './components/Navbar'
+import { PaidInternship } from './components/PaidInternship'
 import { Roles } from './components/Roles'
 import { Steps } from './components/Steps'
 import { Hero } from './components/Hero'
@@ -9,7 +10,7 @@ import { Reveal } from './components/Reveal'
 import { Faq } from './components/ui/accordion'
 import { buttonVariants } from './components/ui/button'
 import { Card } from './components/ui/card'
-import { APPLY_URL, benefits, faqs, missions, pillars, values } from './data'
+import { APPLY_URL, benefits, faqs, missions, values } from './data'
 
 const apply = { href: APPLY_URL, target: '_blank', rel: 'noreferrer' }
 
@@ -20,20 +21,10 @@ export default function App() {
 
       <main>
         <Hero />
+        <div className="bg-[radial-gradient(ellipse_75%_700px_at_12%_750px,rgba(47,128,255,0.22),transparent),radial-gradient(ellipse_75%_700px_at_88%_1900px,rgba(20,184,122,0.18),transparent),radial-gradient(ellipse_75%_700px_at_12%_3100px,rgba(8,216,248,0.16),transparent),radial-gradient(ellipse_75%_700px_at_88%_4300px,rgba(47,128,255,0.2),transparent),radial-gradient(ellipse_75%_700px_at_15%_5500px,rgba(20,184,122,0.16),transparent),radial-gradient(ellipse_75%_700px_at_85%_6600px,rgba(8,216,248,0.14),transparent)]">
 
         <section id="tentang">
-          <Reveal className="text-center">
-            <h2>Lebih dari sekadar magang</h2>
-            <p className="mx-auto max-w-2xl text-lg text-muted">Growthernship adalah internship terstruktur 2 bulan secara Work From Home. Kamu tidak hanya mengerjakan tugas, tetapi juga belajar, berkembang, dan berkontribusi nyata.</p>
-          </Reveal>
-          <div className="mt-12 grid gap-4 md:grid-cols-4">
-            {pillars.map(([title, text], i) => (
-              <Reveal key={title} delay={i * 0.1} className="border-t-2 border-primary pt-5">
-                <h3 className="text-lg font-semibold">{title}</h3>
-                <p className="mt-2 text-sm text-muted">{text}</p>
-              </Reveal>
-            ))}
-          </div>
+          <PaidInternship />
         </section>
 
         <section id="nilai">
@@ -102,6 +93,7 @@ export default function App() {
             </div>
           </Reveal>
         </section>
+        </div>
       </main>
 
       <Footer />
