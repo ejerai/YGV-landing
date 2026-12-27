@@ -21,7 +21,7 @@ export default function App() {
 
       <main>
         <Hero />
-        <div className="bg-[radial-gradient(ellipse_75%_700px_at_12%_750px,rgba(47,128,255,0.22),transparent),radial-gradient(ellipse_75%_700px_at_88%_1900px,rgba(20,184,122,0.18),transparent),radial-gradient(ellipse_75%_700px_at_12%_3100px,rgba(8,216,248,0.16),transparent),radial-gradient(ellipse_75%_700px_at_88%_4300px,rgba(47,128,255,0.2),transparent),radial-gradient(ellipse_75%_700px_at_15%_5500px,rgba(20,184,122,0.16),transparent),radial-gradient(ellipse_75%_700px_at_85%_6600px,rgba(8,216,248,0.14),transparent)]">
+        <div className="bg-[linear-gradient(to_top,#050b24,transparent_400px),radial-gradient(ellipse_75%_700px_at_12%_750px,rgba(47,128,255,0.22),transparent),radial-gradient(ellipse_75%_700px_at_88%_1900px,rgba(20,184,122,0.18),transparent),radial-gradient(ellipse_75%_700px_at_12%_3100px,rgba(8,216,248,0.16),transparent),radial-gradient(ellipse_75%_700px_at_88%_4300px,rgba(47,128,255,0.2),transparent),radial-gradient(ellipse_75%_700px_at_15%_5500px,rgba(20,184,122,0.16),transparent),radial-gradient(ellipse_75%_700px_at_85%_6600px,rgba(8,216,248,0.14),transparent)]">
 
         <section id="tentang">
           <PaidInternship />
