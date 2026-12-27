@@ -23,17 +23,6 @@ npm run build    # Type-check and create a production build
 npm run preview  # Preview the production build locally
 ```
 
-## Project UI
-
-The reusable Button uses Base UI for accessible behavior and regular CSS for
-styling. Add new components under `src/components/ui` and style them with CSS.
-
-Motion is available for React animations:
-
-```tsx
-import { motion } from "motion/react"
-```
-
 ## Deployment
 
 This Vite app can be deployed to Vercel by importing its Git repository.
