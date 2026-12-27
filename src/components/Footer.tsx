@@ -1,4 +1,4 @@
-import { motion, useMotionTemplate, useMotionValue } from 'motion/react'
+import { motion, useMotionTemplate, useMotionValue, useSpring } from 'motion/react'
 import { ArrowUp } from 'lucide-react'
 import type { MouseEvent } from 'react'
 import logo from '../assets/logo.svg'
@@ -14,7 +14,10 @@ const word = 'block whitespace-nowrap text-center text-[15.5vw] font-bold leadin
 export function Footer() {
   const x = useMotionValue(0)
   const y = useMotionValue(0)
-  const glow = useMotionTemplate`radial-gradient(22rem circle at ${x}px ${y}px, #5eeab5, #2f80ff 40%, transparent 75%)`
+  // spring membuat cahaya menyusul kursor dengan lembut
+  const sx = useSpring(x, { stiffness: 80, damping: 20 })
+  const sy = useSpring(y, { stiffness: 80, damping: 20 })
+  const glow = useMotionTemplate`radial-gradient(40rem circle at ${sx}px ${sy}px, rgba(94,234,181,0.9), rgba(8,216,248,0.75) 18%, rgba(47,128,255,0.5) 36%, rgba(47,128,255,0.25) 54%, rgba(47,128,255,0.09) 72%, transparent 90%)`
 
   const move = (e: MouseEvent<HTMLDivElement>) => {
     const box = e.currentTarget.getBoundingClientRect()
@@ -50,7 +53,9 @@ export function Footer() {
       </div>
       <div onMouseMove={move} aria-hidden="true" className="group relative h-[11vw] select-none overflow-hidden">
         <span className={`${word} text-white/10`}>YouthGrowth</span>
-        <motion.span style={{ backgroundImage: glow }} className={`${word} absolute inset-0 bg-clip-text text-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100`}>YouthGrowth</motion.span>
+        {['blur-2xl group-hover:opacity-60', 'group-hover:opacity-100'].map((layer) => (
+          <motion.span key={layer} style={{ backgroundImage: glow }} className={`${word} absolute inset-0 bg-clip-text text-transparent opacity-0 transition-opacity duration-1000 ease-out ${layer}`}>YouthGrowth</motion.span>
+        ))}
       </div>
     </footer>
   )
