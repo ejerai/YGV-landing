@@ -9,7 +9,7 @@ import { path, viewBox } from './wordmark'
 const columns = [
   { title: 'Program', links: nav.slice(0, 4).map(([label, id]) => [label, `#${id}`]) },
   { title: 'Bantuan', links: [['FAQ', '#faq'], ['Daftar', APPLY_URL], ['WhatsApp', 'https://wa.me/6281930912683']] },
-  { title: 'Ikuti kami', links: [['Instagram', 'https://instagram.com/youthgrowth_ventures'], ['Linktree', APPLY_URL]] },
+  { title: 'Media', links: [['Instagram', 'https://instagram.com/youthgrowth_ventures'], ['Linktree', APPLY_URL]] },
 ]
 
 export function Footer() {
@@ -56,7 +56,7 @@ export function Footer() {
         </div>
         <div className="mt-12 flex flex-wrap justify-between gap-4 border-t border-border py-6 text-sm text-muted">
           <span>© 2026 YouthGrowth Ventures</span>
-          <a href="#" className="flex items-center gap-2 hover:text-foreground">Kembali ke atas <ArrowUp className="size-4" /></a>
+          <a href="#" className="flex items-center gap-2 hover:text-foreground">Top <ArrowUp className="size-4" /></a>
         </div>
       </div>
       </div>
