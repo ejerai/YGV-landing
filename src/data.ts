@@ -7,11 +7,60 @@ export const benefits = [
 ]
 
 export const departments = [
-  { name: 'Marketing', roles: ['Graphic Designer', 'Content Writer', 'Social Media Officer', 'Content Creator', 'Threads Specialist', 'CapCut Video Editor', 'Partnership Specialist', 'Community Acquisition'] },
-  { name: 'IT', roles: ['Web Developer', 'Data Analyst', 'System Administrator', 'Front End Engineer', 'Back End Engineer', 'Prompt Engineer'] },
-  { name: 'Human Resources', roles: ['Learning & Development', 'Talent Acquisition', 'Employer Branding', 'Performance & People Analytics', 'HR Generalist & Administration', 'Employee Engagement'] },
-  { name: 'Operations', roles: ['Event Management Specialist', 'Community Management Specialist', 'Administration Officer'] },
-  { name: 'Finance', roles: ['Finance Officer'] },
+  {
+    name: 'Marketing',
+    about: 'Membangun brand, audience, dan growth lewat konten serta outreach.',
+    roles: [
+      ['Graphic Designer', 'Mendesain carousel, poster, dan visual campaign yang konsisten.', 'Visual storytelling, design thinking, brand consistency'],
+      ['Content Writer', 'Menulis caption, carousel copy, dan konten edukatif.', 'Copywriting, storytelling, structured thinking'],
+      ['Social Media Officer', 'Mengatur jadwal dan mengelola Instagram serta LinkedIn.', 'Content distribution, platform management'],
+      ['Content Creator', 'Membuat video pendek dan mengembangkan ide kreatif.', 'Content ideation, audience engagement'],
+      ['Threads Specialist', 'Membuat konten Threads seputar karier dan isu anak muda.', 'Content positioning, micro-copywriting'],
+      ['CapCut Video Editor', 'Mengedit video dan mengolah highlight clips.', 'Video editing, content optimization'],
+      ['Partnership Specialist', 'Mencari partner dan menjajaki kolaborasi.', 'Business communication, negotiation'],
+      ['Community Acquisition', 'Menarik anggota baru dan menumbuhkan komunitas.', 'Growth strategy, funnel thinking'],
+    ],
+  },
+  {
+    name: 'IT',
+    about: 'Membangun infrastruktur digital yang stabil dan berbasis data.',
+    roles: [
+      ['Web Developer', 'Mengembangkan dan merawat website agar stabil dan responsif.', 'Web development, system thinking'],
+      ['Data Analyst', 'Mengolah data menjadi insight dan laporan.', 'Data analysis, analytical thinking'],
+      ['System Administrator', 'Mengelola sistem, akses user, dan keamanan.', 'System management, security awareness'],
+      ['Front End Engineer', 'Membangun antarmuka yang nyaman dipakai.', 'UI implementation, frontend development'],
+      ['Back End Engineer', 'Mengembangkan logic, database, dan API.', 'Backend development, scalability'],
+      ['Prompt Engineer', 'Menyusun dan mengevaluasi prompt untuk AI tools.', 'Prompt engineering, AI output optimization'],
+    ],
+  },
+  {
+    name: 'HR',
+    about: 'Memastikan setiap orang bekerja sekaligus berkembang.',
+    roles: [
+      ['Learning & Development', 'Menyusun materi belajar dan mendukung sesi training.', 'Learning design, knowledge development'],
+      ['Talent Acquisition', 'Screening kandidat dan mengatur interview.', 'Recruitment, candidate assessment'],
+      ['Employee Engagement', 'Merancang aktivitas tim dan menjaga culture.', 'Engagement, communication'],
+      ['Employer Branding', 'Mengangkat cerita tim dan mendukung campaign rekrutmen.', 'Brand storytelling, content strategy'],
+      ['Performance & People Analytics', 'Mengelola data performa intern dan menyusun insight.', 'Data analysis, performance tracking'],
+      ['HR Generalist & Administration', 'Mengelola data, dokumen, dan koordinasi HR.', 'HR operations, coordination'],
+    ],
+  },
+  {
+    name: 'Operations',
+    about: 'Menjaga event, komunitas, dan sistem internal tetap terstruktur.',
+    roles: [
+      ['Event Management Specialist', 'Menyiapkan dan menjalankan event dari awal sampai akhir.', 'Event planning, execution management'],
+      ['Community Management Specialist', 'Menjaga interaksi dan aktivitas komunitas.', 'Community building, engagement strategy'],
+      ['Administration Officer', 'Merapikan database dan dokumentasi operasional.', 'Data management, documentation'],
+    ],
+  },
+  {
+    name: 'Finance',
+    about: 'Mendukung pemikiran finansial dan keberlanjutan program.',
+    roles: [
+      ['Finance Officer', 'Membantu analisis cashflow dan perencanaan keuangan.', 'Financial thinking, business awareness'],
+    ],
+  },
 ]
 
 export const steps = [
@@ -23,8 +72,31 @@ export const steps = [
 ]
 
 export const faqs = [
+  ['Berapa lama programnya?', 'Growthernship berlangsung selama 2 bulan dan dijalankan secara Work From Home.'],
   ['Apakah program ini Work From Home (WFH)?', 'Ya. Program dijalankan secara remote, jadi bisa diikuti dari mana saja.'],
   ['Apakah seleksinya memakai Bahasa Inggris?', 'Tidak. Seluruh proses seleksi memakai Bahasa Indonesia.'],
   ['Kalau tidak lolos, apakah tetap diberi kabar?', 'Ya. Semua kandidat menerima informasi resmi melalui email.'],
   ['Apakah bisa dikonversi ke SKS?', 'Bisa. Pastikan juga syarat konversi di kampusmu.'],
+]
+
+export const nav = [['Tentang', 'tentang'], ['Benefit', 'benefit'], ['Posisi', 'posisi'], ['Tahapan', 'tahapan'], ['FAQ', 'faq']]
+
+export const pillars = [
+  ['Proyek nyata', 'Mengerjakan real project, bukan simulasi.'],
+  ['Skill relevan', 'Belajar skill sesuai kebutuhan dunia kerja saat ini.'],
+  ['Kolaborasi', 'Bekerja lintas tim dan berinteraksi dengan banyak role.'],
+  ['Jalur terarah', 'Pertumbuhan yang jelas dan terukur.'],
+]
+
+export const values = [
+  ['N', 'Next-Level Thinking', 'Berpikir melampaui batas dan menantang status quo.'],
+  ['O', 'Opportunity Creation', 'Menciptakan peluang, bukan hanya menunggu.'],
+  ['V', 'Velocity', 'Bergerak cepat, terarah, dan konsisten.'],
+  ['A', 'Ambition', 'Berani mengambil inisiatif dan mengejar yang terbaik.'],
+]
+
+export const missions = [
+  'Membangun ekosistem anak muda yang terpercaya dengan jalur pertumbuhan yang jelas.',
+  'Membekali individu dengan skill industri, kepemimpinan, dan exposure strategis.',
+  'Mendorong inisiatif dan kolaborasi lintas sektor yang berdampak bagi masyarakat.',
 ]
