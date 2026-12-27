@@ -3,8 +3,10 @@ import { BadgeCheck, ClipboardCheck, FileSearch, Megaphone, MessagesSquare } fro
 import { steps } from '../data'
 
 const icons = [ClipboardCheck, FileSearch, Megaphone, MessagesSquare, BadgeCheck]
-// titik tiap tahap di jalan, pada bidang 1440 x 760
-const spots = [[230, 180], [700, 180], [880, 400], [460, 400], [1000, 620]]
+// titik tiap tahap di jalan, pada bidang 1440 x 800
+const spots = [[230, 180], [700, 180], [880, 400], [460, 400], [1120, 620]]
+// warna depan dan sisi angka 3D
+const tones = [['#7ff0ff', '#0b7f9c'], ['#6fb4ff', '#1b4ea8'], ['#5eeab5', '#127a5c'], ['#9fe870', '#3b7a2a'], ['#d8ff8a', '#6b8f1f']]
 const road = 'M0 180H1050C1200 180 1200 400 1050 400H390C240 400 240 620 390 620H1440'
 const line = { d: road, fill: 'none', vectorEffect: 'non-scaling-stroke' as const }
 
@@ -25,7 +27,10 @@ function Pin({ i }: { i: number }) {
 function Label({ i }: { i: number }) {
   return (
     <>
-      <h3 className="text-lg font-bold"><span className="mr-2 inline-grid size-7 place-items-center rounded-md bg-[#1257b8] text-sm">{i + 1}</span>{steps[i][0]}</h3>
+      <motion.span aria-hidden="true" className="inline-block text-6xl font-black leading-none" style={{ color: tones[i][0], textShadow: [1, 2, 3, 4, 5].map((n) => `${n}px ${n}px 0 ${tones[i][1]}`).join(',') + ', 8px 12px 14px rgba(0,0,0,0.6)', transformPerspective: 400 }} animate={{ rotateY: [-18, 18, -18] }} transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}>
+        {i + 1}
+      </motion.span>
+      <h3 className="mt-2 text-lg font-bold">{steps[i][0]}</h3>
       <p className="mt-1 text-sm text-muted">{steps[i][1]}</p>
     </>
   )
@@ -34,8 +39,8 @@ function Label({ i }: { i: number }) {
 export function Steps() {
   return (
     <>
-      <div className="relative hidden h-[760px] w-full lg:block">
-        <svg viewBox="0 0 1440 760" preserveAspectRatio="none" className="absolute inset-0 size-full" aria-hidden="true">
+      <div className="relative hidden h-[800px] w-full xl:block">
+        <svg viewBox="0 0 1440 800" preserveAspectRatio="none" className="absolute inset-0 size-full" aria-hidden="true">
           <motion.path {...line} stroke="#1b7fe0" strokeWidth={62} initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 2 }} />
           <path {...line} stroke="#081334" strokeWidth={52} />
           <motion.path {...line} stroke="#ffffff" strokeWidth={3} strokeDasharray="18 16" animate={{ strokeDashoffset: [0, -68] }} transition={{ duration: 1.6, repeat: Infinity, ease: 'linear' }} />
@@ -49,7 +54,7 @@ export function Steps() {
           ))}
         </ol>
       </div>
-      <ol className="space-y-12 px-5 lg:hidden">
+      <ol className="space-y-12 px-5 xl:hidden">
         {steps.map(([title], i) => (
           <li key={title} className="flex flex-col items-center text-center">
             <Pin i={i} />
