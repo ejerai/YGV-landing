@@ -3,8 +3,9 @@ import { useState, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
 // border gradasi yang terus berputar selama kartu di-hover
-export function GlowBorder({ children, className }: { children: ReactNode; className?: string }) {
-  const [hover, setHover] = useState(false)
+export function GlowBorder({ children, className, active, innerClassName }: { children: ReactNode; className?: string; active?: boolean; innerClassName?: string }) {
+  const [hovered, setHover] = useState(false)
+  const hover = hovered || active
 
   return (
     <div onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} className={cn('relative h-full overflow-hidden rounded-2xl bg-border p-[2px]', className)}>
@@ -15,7 +16,7 @@ export function GlowBorder({ children, className }: { children: ReactNode; class
         animate={{ opacity: hover ? 1 : 0, rotate: hover ? 360 : 0 }}
         transition={{ opacity: { duration: 0.3 }, rotate: hover ? { duration: 3, repeat: Infinity, ease: 'linear' } : { duration: 0 } }}
       />
-      <div className="relative h-full rounded-[14px] bg-card p-6">{children}</div>
+      <div className={cn('relative h-full rounded-[14px] bg-card p-6', innerClassName)}>{children}</div>
     </div>
   )
 }

@@ -32,7 +32,7 @@ export function Hero() {
   const y = useTransform(scrollY, [0, 800], [0, 80])
 
   return (
-    <div className="relative overflow-hidden bg-[linear-gradient(180deg,#071a4f_0%,#0a3184_18%,#1257b8_34%,#0a80c4_48%,#0a9fc0_60%,#10928f_72%,#0c6c74_84%,#09415a_100%)] px-5 pb-64 pt-32 text-center md:pt-36">
+    <div className="relative overflow-hidden bg-[linear-gradient(180deg,#071a4f_0%,#0a3184_18%,#1257b8_34%,#0a80c4_48%,#0a9fc0_60%,#10928f_72%,#0c6c74_84%,#09415a_100%)] px-5 pb-48 md:pb-64 pt-32 text-center md:pt-36">
       <motion.div style={{ y }}>
         <motion.h1 {...rise(0.1)} className="mx-auto mt-4 max-w-5xl text-5xl font-medium leading-[1.05] tracking-tight md:text-7xl lg:text-8xl">Mau bertumbuh di mana hari ini?</motion.h1>
         <motion.p {...rise(0.2)} className="mx-auto mt-6 max-w-2xl text-lg text-white/85 md:text-xl">Growthernship Batch #4: magang dari rumah lewat proyek nyata bersama YouthGrowth Ventures, dengan 24 pilihan posisi.</motion.p>
@@ -44,9 +44,9 @@ export function Hero() {
 
       <div className="mt-16 space-y-12">
         {rows.map((tiles, row) => (
-          <ul key={row} className="flex items-start justify-center gap-x-2 md:gap-x-20">
+          <ul key={row} className="flex items-start justify-center gap-x-2 md:gap-x-10 lg:gap-x-20">
             {tiles.map((tile, i) => (
-              <motion.li key={tile.label} className="w-16 md:w-24" initial={{ opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: 1, rotate: tile.tilt, y: tile.drop }} transition={{ type: 'spring', delay: 0.4 + (row * 5 + i) * 0.07 }}>
+              <motion.li key={tile.label} className="w-14 md:w-24" initial={{ opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: 1, rotate: tile.tilt, y: tile.drop }} transition={{ type: 'spring', delay: 0.4 + (row * 5 + i) * 0.07 }}>
                 <motion.div animate={{ y: [0, -10, 0] }} transition={{ duration: 3 + (i % 3), repeat: Infinity, ease: 'easeInOut' }}>
                   <Tile label={tile.label} Icon={tile.Icon} color={tile.color} />
                   <span aria-hidden="true" className="mt-5 block text-[11px] text-white/90 md:text-xs">{tile.label}</span>

@@ -3,6 +3,7 @@ import { Check } from 'lucide-react'
 import { Footer } from './components/Footer'
 import { Navbar } from './components/Navbar'
 import { PaidInternship } from './components/PaidInternship'
+import { GlowBorder } from './components/GlowBorder'
 import { Roles } from './components/Roles'
 import { Steps } from './components/Steps'
 import { Hero } from './components/Hero'
@@ -10,7 +11,7 @@ import { Reveal } from './components/Reveal'
 import { Faq } from './components/ui/accordion'
 import { buttonVariants } from './components/ui/button'
 import { Card } from './components/ui/card'
-import { APPLY_URL, benefits, faqs, missions, values } from './data'
+import { APPLY_URL, benefits, faqs, missions, values, requirements } from './data'
 
 const apply = { href: APPLY_URL, target: '_blank', rel: 'noreferrer' }
 
@@ -25,6 +26,20 @@ export default function App() {
 
         <section id="tentang">
           <PaidInternship />
+        </section>
+
+        <section id="syarat">
+          <Reveal><h2>Siapa yang bisa daftar?</h2></Reveal>
+          <div className="grid gap-4 md:grid-cols-3">
+            {requirements.map(([title, text], i) => (
+              <Reveal key={title} delay={i * 0.1}>
+                <GlowBorder className="text-center">
+                  <h3 className="text-xl font-bold">{title}</h3>
+                  <p className="mt-2 text-sm text-muted">{text}</p>
+                </GlowBorder>
+              </Reveal>
+            ))}
+          </div>
         </section>
 
         <section id="nilai">
@@ -78,19 +93,25 @@ export default function App() {
           <Steps />
         </section>
 
-        <section id="faq" className="max-w-3xl">
+        <section id="faq">
           <Reveal>
             <h2>Pertanyaan umum</h2>
             <Faq items={faqs} />
           </Reveal>
         </section>
 
-        <section>
+        <section className="py-28 text-center md:py-40">
           <Reveal>
-            <div className="rounded-3xl bg-linear-to-br from-[#1b3a8f] to-[#0e7c86] px-6 py-14 text-center">
-              <h2>Mulai perjalanan bertumbuhmu</h2>
-              <a {...apply} className={buttonVariants({ size: 'lg' })}>Daftar Growthernship</a>
-            </div>
+            <p className="font-medium text-primary">Langkah terakhir ada di kamu</p>
+            <h2 className="mx-auto mt-4 max-w-4xl">Mulai perjalanan bertumbuhmu</h2>
+            <p className="mx-auto max-w-2xl text-lg text-muted">Jangan hanya mencari pengalaman. Bangun pertumbuhan nyata lewat proyek, tim, dan mentor yang mendukungmu.</p>
+          </Reveal>
+          <Reveal delay={0.15} className="my-10">
+            <a {...apply} className={buttonVariants({ size: 'lg', className: 'h-16 px-12 text-lg font-bold transition hover:scale-105' })}>Apply Now</a>
+          </Reveal>
+          <Reveal delay={0.3}>
+            <p className="text-muted">Pilih posisimu, siapkan cerita terbaikmu, lalu kirim pendaftaran.</p>
+            <p className="mt-3 text-sm text-muted">Masih ragu? <a href="https://wa.me/6281930912683" target="_blank" rel="noreferrer" className="text-primary underline underline-offset-4">Tanya lewat WhatsApp</a></p>
           </Reveal>
         </section>
         </div>

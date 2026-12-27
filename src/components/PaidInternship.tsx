@@ -1,5 +1,7 @@
 import { Banknote, BriefcaseBusiness, TrendingUp, Trophy, HandCoins } from 'lucide-react'
+import { motion } from 'motion/react'
 import { pillars } from '../data'
+import { PixelLogo } from './PixelLogo'
 import { Logo3D } from './Logo3D'
 import { GlowBorder } from './GlowBorder'
 import { Reveal } from './Reveal'
@@ -16,23 +18,29 @@ export function PaidInternship() {
   return (
     <>
       <Reveal className="text-center">
-        <Logo3D />
-        <h2>Lebih dari sekadar magang</h2>
+        <h2 className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+          <span>Program</span>
+          <Logo3D />
+          <span>Internship</span>
+        </h2>
         <p className="mx-auto max-w-2xl text-lg text-muted">Growthernship adalah <strong className="text-primary">paid internship</strong> terstruktur selama 2 bulan secara Work From Home. Kamu belajar, berkontribusi nyata, dan mendapat apresiasi.</p>
       </Reveal>
-      <Reveal className="mt-12 rounded-3xl bg-linear-to-br from-[#0a3184] via-[#1257b8] to-[#10807a] p-6 text-center md:p-10">
-        <h3 className="text-2xl font-extrabold md:text-3xl">Apa arti paid internship di sini?</h3>
-        <ul className="mt-8 flex flex-wrap justify-center gap-4">
-          {paid.map(({ Icon, title }) => (
-            <li key={title} className="flex w-40 flex-col items-center gap-3 rounded-2xl bg-background/50 p-5 text-sm font-medium transition-transform hover:-translate-y-2">
-              <Icon className="size-8 text-primary" />
-              {title}
-            </li>
-          ))}
-        </ul>
-        <p className="mt-6 text-sm text-white/80">Peluang lanjutan tidak otomatis. Tanyakan syaratnya saat seleksi.</p>
+      <Reveal className="mt-12">
+        <motion.div initial="rest" animate="rest" whileHover="hover" className="relative overflow-hidden rounded-3xl bg-linear-to-br from-[#0a3184] via-[#1257b8] to-[#10807a] p-6 pb-36 text-center md:p-10 md:pb-28 xl:pb-10">
+          <h3 className="text-2xl font-extrabold md:text-3xl">Apa arti paid internship di sini?</h3>
+          <ul className="mt-8 flex flex-wrap justify-center gap-4">
+            {paid.map(({ Icon, title }) => (
+              <li key={title} className="flex w-[calc(50%-0.5rem)] flex-col md:w-40 items-center gap-3 rounded-2xl bg-background/50 p-5 text-sm font-medium transition-transform hover:-translate-y-2">
+                <Icon className="size-8 text-primary" />
+                {title}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-sm text-white/80">Peluang lanjutan tidak otomatis. Tanyakan syaratnya saat seleksi.</p>
+          <PixelLogo className="bottom-3 right-3 w-24" />
+        </motion.div>
       </Reveal>
-      <div className="mt-4 grid gap-4 md:grid-cols-4">
+      <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {pillars.map(([title, text], i) => (
           <Reveal key={title} delay={i * 0.1}>
             <GlowBorder className="text-center">

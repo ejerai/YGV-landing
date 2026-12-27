@@ -1,30 +1,32 @@
-import { Accordion } from '@base-ui/react/accordion'
-import { Plus } from 'lucide-react'
-import { motion } from 'motion/react'
+import { Tabs } from '@base-ui/react/tabs'
+import { ArrowRight } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
+import { useState } from 'react'
 
 export function Faq({ items }: { items: string[][] }) {
+  const [active, setActive] = useState(0)
+  const [question, answer] = items[active]
+
   return (
-    <Accordion.Root className="space-y-4">
-      {items.map(([q, a], i) => (
-        <motion.div key={q} initial={{ opacity: 0, x: i % 2 ? 40 : -40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} whileTap={{ scale: 0.98 }}>
-          <Accordion.Item className="rounded-2xl bg-border p-[2px] data-[open]:bg-linear-to-r data-[open]:from-[#326bd6] data-[open]:via-[#08d8f8] data-[open]:to-[#9fe870]">
-            <div className="rounded-[14px] bg-card">
-              <Accordion.Header>
-                <Accordion.Trigger className="group flex w-full items-center gap-4 p-5 text-left font-semibold md:text-lg">
-                  <span className="text-2xl font-extrabold text-white/25 group-data-[panel-open]:text-primary">0{i + 1}</span>
-                  <span className="flex-1">{q}</span>
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full border border-border transition duration-300 group-data-[panel-open]:rotate-[135deg] group-data-[panel-open]:bg-primary group-data-[panel-open]:text-primary-foreground">
-                    <Plus className="size-5" />
-                  </span>
-                </Accordion.Trigger>
-              </Accordion.Header>
-              <Accordion.Panel className="h-[var(--accordion-panel-height)] overflow-hidden transition-[height,opacity] duration-300 data-[ending-style]:h-0 data-[ending-style]:opacity-0 data-[starting-style]:h-0 data-[starting-style]:opacity-0">
-                <p className="px-5 pb-5 text-muted md:pl-[4.25rem]">{a}</p>
-              </Accordion.Panel>
-            </div>
-          </Accordion.Item>
-        </motion.div>
-      ))}
-    </Accordion.Root>
+    <Tabs.Root value={active} onValueChange={(v) => setActive(Number(v))} orientation="vertical" className="grid gap-4 md:grid-cols-2">
+      <Tabs.List className="flex flex-col gap-2">
+        {items.map(([q], i) => (
+          <Tabs.Tab key={q} value={i} className="group relative flex flex-1 items-center justify-between gap-4 rounded-2xl border border-border px-5 py-4 text-left font-semibold data-[active]:border-transparent">
+            {active === i && <motion.span layoutId="faq" className="absolute inset-0 rounded-2xl bg-linear-to-r from-[#0a3184] to-[#10807a]" />}
+            <span className="relative">{q}</span>
+            <ArrowRight className="relative size-5 shrink-0 text-primary transition-transform group-hover:translate-x-1" />
+          </Tabs.Tab>
+        ))}
+      </Tabs.List>
+      <Tabs.Panel value={active} className="relative flex min-h-72 items-center overflow-hidden rounded-3xl bg-linear-to-br from-[#1257b8] via-[#0a80a8] to-[#10807a] p-8 md:p-12">
+        <span aria-hidden="true" className="absolute -bottom-12 right-2 text-[16rem] font-black leading-none text-white/10">?</span>
+        <AnimatePresence mode="wait">
+          <motion.div key={question} initial={{ opacity: 0, y: 30, rotateX: -35 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }} className="relative">
+            <p className="text-sm font-medium text-white/70">{question}</p>
+            <p className="mt-4 text-2xl font-bold leading-snug md:text-3xl">{answer}</p>
+          </motion.div>
+        </AnimatePresence>
+      </Tabs.Panel>
+    </Tabs.Root>
   )
 }

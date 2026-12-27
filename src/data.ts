@@ -100,3 +100,9 @@ export const missions = [
   'Membekali individu dengan skill industri, kepemimpinan, dan exposure strategis.',
   'Mendorong inisiatif dan kolaborasi lintas sektor yang berdampak bagi masyarakat.',
 ]
+
+export const requirements = [
+  ['Mahasiswa aktif', 'Sedang kuliah dan ingin mendapat pengalaman kerja nyata.'],
+  ['Fresh graduate', 'Baru lulus dan ingin memperkuat portofolio serta persiapan karier.'],
+  ['Bisa konversi SKS', 'Program bisa dikonversi ke SKS. Pastikan juga ketentuan di kampusmu.'],
+]

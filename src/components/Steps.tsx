@@ -54,14 +54,22 @@ export function Steps() {
           ))}
         </ol>
       </div>
-      <ol className="space-y-12 px-5 xl:hidden">
-        {steps.map(([title], i) => (
-          <li key={title} className="flex flex-col items-center text-center">
-            <Pin i={i} />
-            <div className="mt-3"><Label i={i} /></div>
-          </li>
-        ))}
-      </ol>
+      {/* HP dan tablet: jalan yang sama, arahnya menurun */}
+      <div className="relative px-4 xl:hidden">
+        <div aria-hidden="true" className="absolute inset-y-0 left-10 w-12 border-x-4 border-[#1b7fe0] bg-[#081334] md:left-1/2 md:-ml-7 md:w-14">
+          <motion.div className="mx-auto h-full w-[3px] bg-[repeating-linear-gradient(to_bottom,#fff_0_18px,transparent_18px_34px)]" animate={{ backgroundPositionY: [0, 68] }} transition={{ duration: 1.6, repeat: Infinity, ease: 'linear' }} />
+        </div>
+        <ol className="relative space-y-10 py-8">
+          {steps.map(([title], i) => (
+            <motion.li key={title} className="grid grid-cols-[4rem_1fr] items-center gap-6 md:grid-cols-[1fr_6rem_1fr]" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+              <div className="flex justify-center md:col-start-2 md:row-start-1">
+                <div className="scale-[0.67] max-md:-mx-4 md:scale-100"><Pin i={i} /></div>
+              </div>
+              <div className={`md:row-start-1 ${i % 2 ? 'md:col-start-3' : 'md:col-start-1 md:text-right'}`}><Label i={i} /></div>
+            </motion.li>
+          ))}
+        </ol>
+      </div>
     </>
   )
 }
