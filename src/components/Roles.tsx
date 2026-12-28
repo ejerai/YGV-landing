@@ -45,7 +45,7 @@ export function Roles() {
                 <div className="flex h-full flex-col items-center text-center">
                   <h3 className="text-lg font-bold">{name}</h3>
                   <p className="mt-2 mb-5 text-sm text-muted">{task}</p>
-                  <p className="mt-auto text-xs text-primary">Kamu belajar: {learn}</p>
+                  <p className="mt-auto text-xs text-muted">Kamu belajar: {learn}</p>
                 </div>
               </GlowBorder>
             </motion.li>
