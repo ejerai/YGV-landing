@@ -7,14 +7,13 @@ import { path, viewBox } from './wordmark'
 const columns = [
   { title: 'Program', links: nav.slice(0, 4).map(([label, id]) => [label, `#${id}`]) },
   { title: 'Bantuan', links: [['FAQ', '#faq'], ['Daftar', APPLY_URL], ['WhatsApp', 'https://wa.me/6281930912683']] },
-  { title: 'Ikuti kami', links: [['Instagram', 'https://instagram.com/youthgrowth_ventures'], ['Linktree', APPLY_URL]] },
+  { title: 'Media', links: [['Instagram', 'https://instagram.com/youthgrowth_ventures'], ['Linktree', APPLY_URL]] },
 ]
 
 export function Footer() {
   return (
     <footer className="bg-linear-to-b from-transparent to-[#03071a] pt-16">
       <div className="relative">
-      {/* HP & tablet: pita piksel di atas. Laptop ke atas: di kiri dan kanan */}
       <PixelScatter fade="down" className="inset-x-0 -top-16 h-24 xl:hidden" />
       <PixelScatter fade="right" className="inset-y-0 left-0 hidden w-[max(5rem,calc((100%-72rem)/2))] xl:block" />
       <PixelScatter fade="right" className="inset-y-0 right-0 hidden w-[max(5rem,calc((100%-72rem)/2))] -scale-x-100 xl:block" />
