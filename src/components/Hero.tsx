@@ -2,7 +2,6 @@ import { motion, useScroll, useTransform } from 'motion/react'
 import { Award, CalendarDays, Code, GraduationCap, Laptop, Palette, Users, Wallet } from 'lucide-react'
 import { Tile, type TileData } from './Tile'
 import { PixelEdge } from './PixelEdge'
-import { buttonVariants } from './ui/button'
 
 // tilt = kemiringan, drop = geser turun, supaya susunannya terlihat acak
 const rows: (TileData & { tilt: number; drop: number })[][] = [
