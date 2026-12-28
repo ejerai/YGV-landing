@@ -1,8 +1,7 @@
 import { motion, useScroll, useTransform } from 'motion/react'
 import { Award, CalendarDays, Code, GraduationCap, Laptop, Palette, Users, Wallet } from 'lucide-react'
-import { APPLY_URL } from '../data'
 import { Tile, type TileData } from './Tile'
-import { Waves } from './Waves'
+import { PixelEdge } from './PixelEdge'
 import { buttonVariants } from './ui/button'
 
 // tilt = kemiringan, drop = geser turun, supaya susunannya terlihat acak
@@ -34,12 +33,8 @@ export function Hero() {
   return (
     <div className="relative overflow-hidden bg-[linear-gradient(180deg,#071a4f_0%,#0a3184_18%,#1257b8_34%,#0a80c4_48%,#0a9fc0_60%,#10928f_72%,#0c6c74_84%,#09415a_100%)] px-5 pb-48 md:pb-64 pt-32 text-center md:pt-36">
       <motion.div style={{ y }}>
-        <motion.h1 {...rise(0.1)} className="mx-auto mt-4 max-w-5xl text-5xl font-medium leading-[1.05] tracking-tight md:text-7xl lg:text-8xl">Mau bertumbuh di mana hari ini?</motion.h1>
-        <motion.p {...rise(0.2)} className="mx-auto mt-6 max-w-2xl text-lg text-white/85 md:text-xl">Growthernship Batch #4: magang dari rumah lewat proyek nyata bersama YouthGrowth Ventures, dengan 24 pilihan posisi.</motion.p>
-        <motion.div {...rise(0.3)} className="mt-8 flex flex-wrap justify-center gap-3">
-          <a href={APPLY_URL} target="_blank" rel="noreferrer" className={buttonVariants({ size: 'lg', className: 'bg-white hover:bg-white/90' })}>Mulai daftar</a>
-          <a href="#posisi" className={buttonVariants({ size: 'lg', variant: 'outline', className: 'border-white/40 hover:bg-white/10' })}>Lihat posisi</a>
-        </motion.div>
+        <motion.h1 {...rise(0.1)} className="mx-auto mt-4 max-w-5xl text-5xl font-medium leading-[1.05] tracking-tight md:text-7xl lg:text-8xl">Ready to grow with Growthernship?</motion.h1>
+        <motion.p {...rise(0.2)} className="mx-auto mt-6 max-w-2xl text-lg text-white/85 md:text-xl">Real projects. Real teams. Real growth. A paid, work-from-home internship for students and fresh graduates.</motion.p>
       </motion.div>
 
       <div className="mt-16 space-y-12">
@@ -56,7 +51,7 @@ export function Hero() {
           </ul>
         ))}
       </div>
-      <Waves />
+      <PixelEdge />
     </div>
   )
 }
