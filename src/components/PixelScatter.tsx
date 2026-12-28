@@ -1,5 +1,3 @@
-import { motion } from 'motion/react'
-
 const colors = ['#326bd6', '#08d8f8', '#9fe870', '#ffffff']
 // angka "acak" yang tetap sama di setiap render
 const noise = (x: number, y: number) => (((x * 374761 + y * 668265 + x * y * 1274) % 997) + 997) % 997 / 997
@@ -24,7 +22,7 @@ export function PixelScatter({ fade, className }: { fade: 'right' | 'down'; clas
     <div aria-hidden="true" className={`pointer-events-none absolute overflow-hidden ${grid} ${mask} ${className}`}>
       <svg className="size-full">
         {size.map(({ x, y, strength, fill }, i) => (
-          <motion.rect key={i} x={x * 20 + 2} y={y * 20 + 2} width={16} height={16} rx={3} fill={fill} initial={{ opacity: strength }} animate={i % 6 === 0 ? { opacity: [strength, 0.1, strength] } : undefined} transition={{ duration: 3 + (i % 4), repeat: Infinity, ease: 'easeInOut' }} />
+          <rect key={i} x={x * 20 + 2} y={y * 20 + 2} width={16} height={16} rx={3} fill={fill} opacity={strength} />
         ))}
       </svg>
     </div>
