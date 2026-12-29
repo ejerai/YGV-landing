@@ -61,16 +61,11 @@ export default function App() {
 
         <section className="py-28 text-center md:py-40">
           <Reveal>
-            <p className="font-medium text-primary">Langkah terakhir ada di kamu</p>
             <h2 className="mx-auto mt-4 max-w-4xl">Mulai perjalanan bertumbuhmu</h2>
-            <p className="mx-auto max-w-2xl text-lg text-muted">Jangan hanya mencari pengalaman. Bangun pertumbuhan nyata lewat proyek, tim, dan mentor yang mendukungmu.</p>
+            <p className="mx-auto max-w-2xl text-lg text-muted">Temukan ruang untuk belajar, berkarya, dan tumbuh sesuai ritme perjalananmu.</p>
           </Reveal>
           <Reveal delay={0.15} className="my-10">
-            <a {...apply} className={buttonVariants({ size: 'lg', className: 'h-16 px-12 text-lg font-bold transition hover:scale-105' })}>Apply Now</a>
-          </Reveal>
-          <Reveal delay={0.3}>
-            <p className="text-muted">Pilih posisimu, siapkan cerita terbaikmu, lalu kirim pendaftaran.</p>
-            <p className="mt-3 text-sm text-muted">Masih ragu? <a href="https://wa.me/6281930912683" target="_blank" rel="noreferrer" className="text-primary underline underline-offset-4">Tanya lewat WhatsApp</a></p>
+            <a {...apply} className={buttonVariants({ size: 'lg', className: 'h-16 px-12 text-lg font-bold transition hover:scale-105' })}>Apply</a>
           </Reveal>
         </section>
         </div>
