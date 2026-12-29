@@ -2,7 +2,6 @@ import { motion, useScroll, useTransform } from 'motion/react'
 import { Award, CalendarDays, Code, GraduationCap, Laptop, Palette, Users, Wallet } from 'lucide-react'
 import { Tile, type TileData } from './Tile'
 import { PixelEdge } from './PixelEdge'
-import { buttonVariants } from './ui/button'
 
 // tilt = kemiringan, drop = geser turun, supaya susunannya terlihat acak
 const rows: (TileData & { tilt: number; drop: number })[][] = [
@@ -35,9 +34,6 @@ export function Hero() {
       <motion.div style={{ y }}>
         <motion.h1 {...rise(0.1)} className="mx-auto mt-4 max-w-5xl text-5xl font-medium leading-[1.05] tracking-tight md:text-7xl lg:text-8xl">Ready to grow with Growthernship?</motion.h1>
         <motion.p {...rise(0.2)} className="mx-auto mt-6 max-w-2xl text-lg text-white/85 md:text-xl">Real projects. Real teams. Real growth. A paid, work-from-home internship for students and fresh graduates.</motion.p>
-        <motion.div {...rise(0.3)} className="mt-8 flex flex-wrap justify-center gap-3">
-          <a href="#posisi" className={buttonVariants({ size: 'lg', variant: 'outline', className: 'border-white/40 hover:bg-white/10' })}>Explore roles</a>
-        </motion.div>
       </motion.div>
 
       <div className="mt-16 space-y-12">
