@@ -19,7 +19,7 @@ export function Tile({ label, Icon, color }: TileData) {
   }
 
   return (
-    <motion.div initial="up" whileHover="hover" whileTap="tap" onPointerMove={tilt} onPointerLeave={reset} style={{ color }} className="relative mx-auto size-14 cursor-pointer md:size-20">
+    <motion.div initial="up" whileHover="hover" whileTap="tap" onPointerMove={tilt} onPointerLeave={reset} style={{ color }} className="relative mx-auto size-12 cursor-pointer min-[360px]:size-14 md:size-20">
       <div className="absolute inset-0 translate-y-2.5 rounded-2xl bg-current shadow-[0_14px_22px_-4px_rgba(0,0,0,0.6)]" />
       <div className="absolute inset-0 translate-y-2.5 rounded-2xl bg-black/45" />
       <motion.div variants={{ up: { y: 0 }, hover: { y: 5 }, tap: { y: 9 } }} className="size-full" style={{ perspective: 300 }}>
