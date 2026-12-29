@@ -1,24 +1,15 @@
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, type Variants } from 'motion/react'
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { useRef, useState } from 'react'
 import icon from '../assets/icon.svg'
 import { departments, nav } from '../data'
-import { cn } from '@/lib/utils'
 
-const spring = { type: 'spring', damping: 20, stiffness: 300 } as const
-const bar: Variants = {
-  expanded: { y: 0, opacity: 1, width: 'auto', transition: { ...spring, staggerChildren: 0.05 } },
-  collapsed: { y: 0, opacity: 1, width: '3rem', transition: { ...spring, when: 'afterChildren', staggerChildren: 0.03, staggerDirection: -1 } },
-}
-const item: Variants = {
-  expanded: { opacity: 1, x: 0, rotate: 0 },
-  collapsed: { opacity: 0, x: -20, transition: { duration: 0.2 } },
-}
+// satu kurva untuk semua gerakan header supaya logo dan menu bergerak serempak
+const glide = { duration: 0.7, ease: [0.76, 0, 0.24, 1] } as const
 
 export function Navbar() {
   const [open, setOpen] = useState(true)
-  const { scrollY } = useScroll()
-
   const [menu, setMenu] = useState(false)
+  const { scrollY } = useScroll()
   // titik terjauh sebelum berbalik arah
   const turn = useRef(0)
 
@@ -39,25 +30,31 @@ export function Navbar() {
 
   return (
     <div onMouseLeave={() => setMenu(false)} onKeyDown={(e) => e.key === 'Escape' && setMenu(false)} className="fixed left-1/2 top-4 z-50 w-max -translate-x-1/2">
-      <motion.nav
-        initial={{ y: -80, opacity: 0 }}
-        animate={open ? 'expanded' : 'collapsed'}
-        variants={bar}
-        whileHover={open ? undefined : { scale: 1.1 }}
-        onClick={() => setOpen(true)}
-        onFocus={() => setOpen(true)}
-        className={cn('relative flex h-12 items-center overflow-hidden whitespace-nowrap rounded-full border border-white/15 bg-background/70 shadow-lg backdrop-blur-md', !open && 'cursor-pointer')}
-      >
-        <div className={cn('flex items-center gap-0.5 px-2 sm:gap-2', !open && 'pointer-events-none')}>
-          <motion.a variants={item} href="#" aria-label="Ke atas" className="shrink-0 px-1">
-            <img src={icon} alt="" className="size-7" />
-          </motion.a>
-          {nav.map(([label, id]) => (
-            <motion.a key={id} variants={item} href={`#${id}`} onPointerEnter={(e) => e.pointerType === 'mouse' && setMenu(id === 'posisi')} onFocus={() => setMenu(id === 'posisi')} aria-expanded={id === 'posisi' ? menu : undefined} onClick={() => setMenu(false)} className="px-1 text-xs text-white/75 hover:text-white sm:px-2 sm:text-sm">{label}</motion.a>
-          ))}
-        </div>
-        <motion.div className="pointer-events-none absolute inset-0 grid place-items-center" initial={false} animate={{ opacity: open ? 0 : 1, scale: open ? 0.8 : 1 }}>
+      <motion.nav initial={{ y: -80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={glide} className="flex h-12 items-center rounded-full border border-white/15 bg-background/70 px-[9px] shadow-lg backdrop-blur-md">
+        {/* menu menyempit, jadi logo ikut meluncur ke tengah sambil berputar */}
+        <motion.a
+          href="#"
+          aria-label={open ? 'Ke atas' : 'Buka menu'}
+          onClick={(e) => {
+            if (open) return
+            e.preventDefault()
+            setOpen(true)
+          }}
+          initial={false}
+          animate={{ rotate: open ? 0 : 360, scale: open ? 1 : 1.12 }}
+          transition={glide}
+          className="shrink-0"
+        >
           <img src={icon} alt="" className="size-7" />
+        </motion.a>
+        <motion.div initial={false} animate={{ width: open ? 'auto' : 0, opacity: open ? 1 : 0 }} transition={glide} inert={!open} className="overflow-hidden whitespace-nowrap">
+          <div className="flex w-max items-center gap-0.5 pl-1 pr-1 sm:gap-2 sm:pl-2">
+            {nav.map(([label, id]) => (
+              <a key={id} href={`#${id}`} onPointerEnter={(e) => e.pointerType === 'mouse' && setMenu(id === 'posisi')} onFocus={() => setMenu(id === 'posisi')} aria-expanded={id === 'posisi' ? menu : undefined} onClick={() => setMenu(false)} className="px-1 text-xs text-white/75 hover:text-white sm:px-2 sm:text-sm">
+                {label}
+              </a>
+            ))}
+          </div>
         </motion.div>
       </motion.nav>
       <AnimatePresence>

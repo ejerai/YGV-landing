@@ -19,8 +19,8 @@ export function Footer() {
       <PixelScatter fade="right" className="inset-y-0 left-0 hidden w-[max(5rem,calc((100%-72rem)/2))] xl:block" />
       <PixelScatter fade="right" className="inset-y-0 right-0 hidden w-[max(5rem,calc((100%-72rem)/2))] -scale-x-100 xl:block" />
       <div className="relative mx-auto max-w-6xl px-5 pt-12 xl:pt-0">
-        <div className="grid grid-cols-2 gap-10 md:grid-cols-[2fr_1fr_1fr_1fr]">
-          <div className="col-span-2 md:col-span-1">
+        <div className="grid grid-cols-3 gap-x-4 gap-y-10 text-center md:gap-10 md:text-left md:grid-cols-[2fr_1fr_1fr_1fr]">
+          <div className="col-span-3 flex flex-col items-center md:col-span-1 md:items-start">
             <img src={logo} alt="YouthGrowth Ventures" className="h-12" />
             <p className="mt-4 max-w-xs text-sm text-muted">Where Youth Ambition Outgrows the Ordinary. Internship remote untuk mahasiswa dan fresh graduate.</p>
           </div>
@@ -37,9 +37,9 @@ export function Footer() {
             </div>
           ))}
         </div>
-        <div className="mt-12 flex flex-wrap justify-between gap-4 border-t border-border py-6 text-sm text-muted">
+        <div className="mt-10 flex flex-col-reverse items-center gap-4 md:mt-12 md:flex-row md:justify-between border-t border-border py-6 text-sm text-muted">
           <span>© 2026 YouthGrowth Ventures</span>
-          <a href="#" className="flex items-center gap-2 hover:text-foreground">Top <ArrowUp className="size-4" /></a>
+          <a href="#" className="flex items-center gap-2 hover:text-foreground">Kembali ke atas <ArrowUp className="size-4" /></a>
         </div>
       </div>
       </div>
