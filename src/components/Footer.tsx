@@ -6,7 +6,7 @@ import { path, viewBox } from './wordmark'
 
 const columns = [
   { title: 'Program', links: nav.slice(0, 4).map(([label, id]) => [label, `#${id}`]) },
-  { title: 'FAQ', links: [['FAQ', '#faq'], ['Daftar', APPLY_URL], ['WhatsApp', 'https://wa.me/6281930912683']] },
+  { title: 'Bantuan', links: [['FAQ', '#faq'], ['Daftar', APPLY_URL], ['WhatsApp', 'https://wa.me/6281930912683']] },
   { title: 'Media', links: [['Instagram', 'https://instagram.com/youthgrowth_ventures'], ['LinkedIn', 'https://www.linkedin.com/company/youthgrowth'], ['Linktree', APPLY_URL]] },
 ]
 
