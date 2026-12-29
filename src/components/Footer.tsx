@@ -39,7 +39,7 @@ export function Footer() {
         </div>
         <div className="mt-12 flex flex-wrap justify-between gap-4 border-t border-border py-6 text-sm text-muted">
           <span>© 2026 YouthGrowth Ventures</span>
-          <a href="#" className="flex items-center gap-2 hover:text-foreground">Kembali ke atas <ArrowUp className="size-4" /></a>
+          <a href="#" className="flex items-center gap-2 hover:text-foreground">Top <ArrowUp className="size-4" /></a>
         </div>
       </div>
       </div>
