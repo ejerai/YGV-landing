@@ -16,8 +16,8 @@ export function Footer() {
       <div className="relative">
       {/* HP & tablet: pita piksel di atas. Laptop ke atas: di kiri dan kanan */}
       <PixelScatter fade="down" className="inset-x-0 -top-16 h-24 xl:hidden" />
-      <PixelScatter fade="right" className="inset-y-0 left-0 hidden w-[max(5rem,calc((100%-72rem)/2))] xl:block" />
-      <PixelScatter fade="right" className="inset-y-0 right-0 hidden w-[max(5rem,calc((100%-72rem)/2))] -scale-x-100 xl:block" />
+      <PixelScatter fade="right" className="inset-y-0 left-0 hidden w-[max(3.5rem,calc((100%-72rem)/2))] xl:block" />
+      <PixelScatter fade="right" className="inset-y-0 right-0 hidden w-[max(3.5rem,calc((100%-72rem)/2))] -scale-x-100 xl:block" />
       <div className="relative mx-auto max-w-6xl px-5 pt-12 xl:pt-0">
         <div className="grid grid-cols-3 gap-x-4 gap-y-10 text-center md:gap-10 md:text-left md:grid-cols-[2fr_1fr_1fr_1fr]">
           <div className="col-span-3 flex flex-col items-center md:col-span-1 md:items-start">
