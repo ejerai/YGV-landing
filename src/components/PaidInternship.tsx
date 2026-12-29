@@ -18,7 +18,7 @@ export function PaidInternship() {
   return (
     <>
       <Reveal className="text-center">
-        <h2 className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <h2 className="flex flex-col items-center justify-center gap-x-5 gap-y-2 md:flex-row md:flex-wrap">
           <span>Program</span>
           <Logo3D />
           <span>Internship</span>
@@ -28,9 +28,9 @@ export function PaidInternship() {
       <Reveal className="mt-12">
         <motion.div initial="rest" animate="rest" whileHover="hover" className="relative overflow-hidden rounded-3xl bg-linear-to-br from-[#0a3184] via-[#1257b8] to-[#10807a] p-6 pb-36 text-center md:p-10 md:pb-28 xl:pb-10">
           <h3 className="text-2xl font-extrabold md:text-3xl">Apa arti paid internship di sini?</h3>
-          <ul className="mt-8 flex flex-wrap justify-center gap-4">
+          <ul className="mt-8 flex flex-wrap justify-center gap-4 md:gap-3 lg:gap-4">
             {paid.map(({ Icon, title }) => (
-              <li key={title} className="flex w-[calc(50%-0.5rem)] flex-col md:w-40 items-center gap-3 rounded-2xl bg-background/50 p-5 text-sm font-medium transition-transform hover:-translate-y-2">
+              <li key={title} className="flex w-[calc(50%-0.5rem)] flex-col last:w-full md:w-32 md:last:w-32 lg:w-40 lg:last:w-40 items-center gap-3 rounded-2xl bg-background/50 p-5 md:p-3 lg:p-5 text-sm font-medium transition-transform hover:-translate-y-2">
                 <Icon className="size-8 text-primary" />
                 {title}
               </li>
