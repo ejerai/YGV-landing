@@ -18,7 +18,7 @@ export function Roles() {
     window.addEventListener('pick-role', pick)
     return () => window.removeEventListener('pick-role', pick)
   }, [])
-
+ 
   // wait pick role animation for section position
   useEffect(() => {
     if (!picked) return
