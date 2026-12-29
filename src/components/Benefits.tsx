@@ -14,7 +14,7 @@ export function Benefits() {
     <>
       <Reveal>
         <h2>Yang kamu dapatkan</h2>
-        <p className="mx-auto max-w-2xl text-center text-muted">Goal kami: membantu kamu mencapai internship atau pekerjaan di perusahaan impianmu.</p>
+        <p className="mx-auto max-w-2xl text-center text-muted">Intern Goals: Membantu kamu mencapai internship atau pekerjaan di perusahaan impianmu.</p>
       </Reveal>
       <div className="mt-16 grid gap-16 text-center md:grid-cols-3 md:gap-8">
         {benefits.map(({ title, items }, i) => (
