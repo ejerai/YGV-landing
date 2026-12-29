@@ -16,7 +16,7 @@ export function GlowBorder({ children, className, active, innerClassName }: { ch
         animate={{ opacity: hover ? 1 : 0, rotate: hover ? 360 : 0 }}
         transition={{ opacity: { duration: 0.3 }, rotate: hover ? { duration: 3, repeat: Infinity, ease: 'linear' } : { duration: 0 } }}
       />
-      <div className={cn('relative h-full rounded-[14px] bg-card p-6', innerClassName)}>{children}</div>
+      <div className={cn('relative h-full rounded-[14px] bg-card p-4 md:p-6', innerClassName)}>{children}</div>
     </div>
   )
 }
