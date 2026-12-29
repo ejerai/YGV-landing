@@ -8,7 +8,7 @@ export function Roles() {
 
   const [picked, setPicked] = useState<{ role: string }>()
 
-  // dipanggil dari dropdown di header
+  // dropdown position header
   useEffect(() => {
     const pick = (e: Event) => {
       const { dep, role } = (e as CustomEvent<{ dep: string; role: string }>).detail
@@ -19,7 +19,7 @@ export function Roles() {
     return () => window.removeEventListener('pick-role', pick)
   }, [])
 
-  // tunggu animasi ganti tab selesai, baru scroll ke kartunya
+  // wait pick role animation for section position
   useEffect(() => {
     if (!picked) return
     const timer = setTimeout(() => document.getElementById(`role-${picked.role}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 600)
@@ -45,8 +45,8 @@ export function Roles() {
                 <div className="flex h-full flex-col items-center text-center">
                   <h3 className="text-lg font-bold">{name}</h3>
                   <p className="mt-2 mb-5 text-sm text-muted">{task}</p>
-                  <p className="mt-auto text-xs text-muted">Kamu belajar: {learn}</p>
-                </div>
+                  <p className="mt-auto text-xs text-[#98ddd6]">Skills: {learn}</p>                
+              </div>
               </GlowBorder>
             </motion.li>
           ))}
