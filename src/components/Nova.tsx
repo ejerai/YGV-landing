@@ -14,7 +14,7 @@ export function Nova() {
   return (
     <>
       <Reveal>
-        <h2>Cara kami bertumbuh: NOVA</h2>
+        <h2>Melompat lebih tinggi dengan NOVA</h2>
       </Reveal>
       <div className="relative py-10">
         <div aria-hidden="true" className={`absolute -inset-x-5 inset-y-0 ${blueprint}`} />
@@ -31,11 +31,11 @@ export function Nova() {
         </div>
       </div>
       <Reveal className="mt-20 text-center">
-        <h3 className="text-2xl font-bold">Visi kami</h3>
+        <h3 className="text-2xl font-bold">Visi</h3>
         <p className="mx-auto mt-4 max-w-3xl text-lg text-muted md:text-2xl">Menjadi ekosistem pertumbuhan anak muda terbesar dan terpercaya untuk karier, kepemimpinan, dan dampak sosial.</p>
       </Reveal>
       <Reveal className="mt-20 text-center">
-        <h3 className="text-2xl font-bold">Misi kami</h3>
+        <h3 className="text-2xl font-bold">Misi</h3>
         <ul className="mt-8 grid gap-10 md:grid-cols-3">
           {missions.map((mission, i) => (
             <li key={mission} className="border-t border-border pt-5 text-muted">
