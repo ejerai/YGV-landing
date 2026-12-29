@@ -36,7 +36,6 @@ export function PaidInternship() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-sm text-white/80">Peluang lanjutan tidak otomatis. Tanyakan syaratnya saat seleksi.</p>
           <PixelLogo className="bottom-3 right-3 w-24" />
         </motion.div>
       </Reveal>
