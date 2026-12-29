@@ -3,9 +3,7 @@ import { BadgeCheck, ClipboardCheck, FileSearch, Megaphone, MessagesSquare } fro
 import { steps } from '../data'
 
 const icons = [ClipboardCheck, FileSearch, Megaphone, MessagesSquare, BadgeCheck]
-// titik tiap tahap di jalan, pada bidang 1440 x 800
 const spots = [[230, 180], [700, 180], [880, 400], [460, 400], [1120, 620]]
-// warna depan dan sisi angka 3D
 const tones = [['#7ff0ff', '#0b7f9c'], ['#6fb4ff', '#1b4ea8'], ['#5eeab5', '#127a5c'], ['#9fe870', '#3b7a2a'], ['#d8ff8a', '#6b8f1f']]
 const road = 'M0 180H1050C1200 180 1200 400 1050 400H390C240 400 240 620 390 620H1440'
 const line = { d: road, fill: 'none', vectorEffect: 'non-scaling-stroke' as const }
@@ -54,7 +52,6 @@ export function Steps() {
           ))}
         </ol>
       </div>
-      {/* HP dan tablet: jalan yang sama, arahnya menurun */}
       <div className="relative px-4 xl:hidden">
         <div aria-hidden="true" className="absolute inset-y-0 left-10 w-12 border-x-4 border-[#1b7fe0] bg-[#081334] md:left-1/2 md:-ml-7 md:w-14">
           <motion.div className="mx-auto h-full w-[3px] bg-[repeating-linear-gradient(to_bottom,#fff_0_18px,transparent_18px_34px)]" animate={{ backgroundPositionY: [0, 68] }} transition={{ duration: 1.6, repeat: Infinity, ease: 'linear' }} />

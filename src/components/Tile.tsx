@@ -4,7 +4,6 @@ import type { PointerEvent } from 'react'
 
 export type TileData = { label: string; Icon: LucideIcon; color: string }
 
-// tombol 3D: ujung yang dilewati kursor amblas, lalu seluruh permukaan turun ke alasnya
 export function Tile({ label, Icon, color }: TileData) {
   const rotateX = useSpring(useMotionValue(0), { stiffness: 300, damping: 18 })
   const rotateY = useSpring(useMotionValue(0), { stiffness: 300, damping: 18 })
