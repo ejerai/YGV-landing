@@ -30,7 +30,7 @@ export function Navbar() {
 
   return (
     <div onMouseLeave={() => setMenu(false)} onKeyDown={(e) => e.key === 'Escape' && setMenu(false)} className="fixed left-1/2 top-4 z-50 w-max -translate-x-1/2">
-      <motion.nav initial={{ y: -80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={glide} className="flex h-12 items-center rounded-full border border-white/15 bg-background/70 px-[9px] shadow-lg backdrop-blur-md">
+      <motion.nav initial={{ y: -80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ ...glide, y: { ...glide, delay: 0.9 }, opacity: { ...glide, delay: 0.9 } }} className="flex h-12 items-center rounded-full border border-white/15 bg-background/70 px-[9px] shadow-lg backdrop-blur-md">
         {/* menu menyempit, jadi logo ikut meluncur ke tengah sambil berputar */}
         <motion.a
           href="#"
