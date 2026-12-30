@@ -20,13 +20,13 @@ export function Nova() {
         <div aria-hidden="true" className={`absolute -inset-x-5 inset-y-0 ${blueprint}`} />
         <div className="relative grid grid-cols-2 gap-x-4 gap-y-12 lg:grid-cols-4">
           {values.map(([letter, title, text]) => (
-            <div key={letter} className="group flex flex-col items-center text-center">
+            <Reveal key={letter} delay={values.findIndex((v) => v[0] === letter) * 0.1} className="group flex flex-col items-center text-center">
               <div className="border border-dashed border-primary/60 p-4 md:p-6">
                 <PixelArt pattern={letters[letter]} className="w-20 text-[#6fb4ff] transition-colors duration-500 group-hover:text-primary md:w-28" />
               </div>
               <h3 className="mt-6 text-lg font-bold md:text-xl">{title}</h3>
               <p className="mt-2 max-w-56 text-sm text-muted">{text}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>
