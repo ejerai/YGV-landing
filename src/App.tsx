@@ -44,7 +44,9 @@ export default function App() {
 
         <section id="posisi">
           <Reveal><h2>Temukan posisimu</h2></Reveal>
-          <Roles />
+          <Reveal>
+            <Roles />
+          </Reveal>
         </section>
 
         <section id="tahapan" className="max-w-none px-0">
