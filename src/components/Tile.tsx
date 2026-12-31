@@ -1,33 +1,49 @@
-import { motion, useMotionValue, useSpring } from 'motion/react'
-import type { LucideIcon } from 'lucide-react'
-import type { PointerEvent } from 'react'
+import { motion } from 'motion/react'
+import { useState } from 'react'
 
-export type TileData = { label: string; Icon: LucideIcon; color: string }
+export type TileData = { label: string; color: string; pattern: string[] }
 
-export function Tile({ label, Icon, color }: TileData) {
-  const rotateX = useSpring(useMotionValue(0), { stiffness: 300, damping: 18 })
-  const rotateY = useSpring(useMotionValue(0), { stiffness: 300, damping: 18 })
+// ketebalan 3D: salinan bentuk yang sama, digeser serong dan digelapkan
+const depth = [10, 8, 6, 4, 2]
 
-  const tilt = (e: PointerEvent<HTMLDivElement>) => {
-    const box = e.currentTarget.getBoundingClientRect()
-    rotateX.set(-((e.clientY - box.top) / box.height - 0.5) * 44)
-    rotateY.set(((e.clientX - box.left) / box.width - 0.5) * 44)
-  }
-  const reset = () => {
-    rotateX.set(0)
-    rotateY.set(0)
-  }
+export function Tile({ label, color, pattern }: TileData) {
+  const [show, setShow] = useState(false)
+
+  const shape = pattern.flatMap((line, y) =>
+    [...line].map((cell, x) => (cell === '1' ? <rect key={`${x}-${y}`} x={x * 4} y={y * 4} width={4.15} height={4.15} /> : null)),
+  )
 
   return (
-    <motion.div initial="up" whileHover="hover" whileTap="tap" onPointerMove={tilt} onPointerLeave={reset} style={{ color }} className="relative mx-auto size-12 cursor-pointer min-[360px]:size-14 md:size-20">
-      <div className="absolute inset-0 translate-y-2.5 rounded-2xl bg-current shadow-[0_14px_22px_-4px_rgba(0,0,0,0.6)]" />
-      <div className="absolute inset-0 translate-y-2.5 rounded-2xl bg-black/45" />
-      <motion.div variants={{ up: { y: 0 }, hover: { y: 5 }, tap: { y: 9 } }} className="size-full" style={{ perspective: 300 }}>
-        <motion.div style={{ rotateX, rotateY }} className="grid size-full place-items-center rounded-2xl border-2 border-current bg-linear-to-br from-[#2b4a86] to-[#061130] shadow-[inset_0_2px_1px_rgba(255,255,255,0.4),inset_0_-6px_10px_rgba(0,0,0,0.45)]">
-          <Icon strokeWidth={1.8} className="size-7 drop-shadow-[2px_3px_0_rgba(0,0,0,0.5)] md:size-9" />
-        </motion.div>
-      </motion.div>
-      <span className="sr-only">{label}</span>
-    </motion.div>
+    <motion.button
+      type="button"
+      aria-label={label}
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setShow(true)}
+      onPointerLeave={(e) => e.pointerType === 'mouse' && setShow(false)}
+      onClick={() => setShow(true)}
+      onFocus={() => setShow(true)}
+      onBlur={() => setShow(false)}
+      whileHover={{ scale: 1.14 }}
+      whileTap={{ scale: 0.94 }}
+      style={{ color }}
+      className="relative mx-auto block size-12 cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-white min-[360px]:size-14 md:size-20"
+    >
+      <svg viewBox="0 0 58 58" aria-hidden="true" className="size-full overflow-visible" fill="currentColor">
+        <g className="brightness-[.4]">
+          {depth.map((d) => (
+            <g key={d} transform={`translate(${d} ${d})`}>{shape}</g>
+          ))}
+        </g>
+        {/* lapisan depan turun sedikit saat di-hover, seperti ditekan */}
+        <motion.g animate={{ x: show ? 3 : 0, y: show ? 3 : 0 }}>{shape}</motion.g>
+      </svg>
+      <motion.span
+        aria-hidden="true"
+        initial={false}
+        animate={{ opacity: show ? 1 : 0, y: show ? 0 : -6 }}
+        className="pointer-events-none absolute left-1/2 top-full mt-3 -translate-x-1/2 whitespace-nowrap rounded-full bg-background/90 px-3 py-1 text-xs font-semibold text-white"
+      >
+        {label}
+      </motion.span>
+    </motion.button>
   )
 }
