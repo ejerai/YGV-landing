@@ -34,10 +34,12 @@ export function PixelEdge() {
   const rise = useTransform(progress, [0, 1], [30, 0])
 
   return (
-    <div ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-36 md:h-48">
+    <div ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 md:h-48">
       <svg className="size-full">
         {/* digeser dari bawah supaya barisnya menempel ke tepi hero */}
         <svg x="0" y="100%" overflow="visible">
+          {/* kotak diperkecil di HP */}
+          <g className="max-md:[transform:scale(0.55)]">
           {[0, 1, 2, 3, 4].map((step) => (
             <Row key={step} step={step} progress={progress} />
           ))}
@@ -46,6 +48,7 @@ export function PixelEdge() {
               <rect key={x} x={x * size} y={-solid(x) * size} width={size + 0.5} height={solid(x) * size + 40} fill="#050b24" />
             ))}
           </motion.g>
+          </g>
         </svg>
       </svg>
     </div>
