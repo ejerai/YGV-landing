@@ -38,7 +38,7 @@ export function Footer() {
           ))}
         </div>
         <div className="mt-10 flex flex-col-reverse items-center gap-4 md:mt-12 md:flex-row md:justify-between border-t border-border py-6 text-sm text-muted">
-          <span>© 2026 YouthGrowth Ventures</span>
+          <span>© {new Date().getFullYear()} YouthGrowth Ventures</span>
           <a href="#" className="flex items-center gap-2 hover:text-foreground">Top <ArrowUp className="size-4" /></a>
         </div>
       </div>
