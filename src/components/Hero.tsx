@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react'
 import { motion, useScroll, useTransform } from 'motion/react'
 import { icons } from './icons'
 import { Tile, type TileData } from './Tile'
@@ -19,6 +20,14 @@ const rows: (TileData & { tilt: number; drop: number })[][] = [
   ],
 ]
 
+// HP: ikon tersusun rapi. Tablet ke atas: berantakan
+const media = '(min-width: 768px)'
+const watch = (notify: () => void) => {
+  const query = matchMedia(media)
+  query.addEventListener('change', notify)
+  return () => query.removeEventListener('change', notify)
+}
+
 const rise = (delay: number) => ({
   initial: { opacity: 0, y: 30 },
   animate: { opacity: 1, y: 0 },
@@ -26,20 +35,21 @@ const rise = (delay: number) => ({
 })
 
 export function Hero() {
+  const wide = useSyncExternalStore(watch, () => matchMedia(media).matches)
   const { scrollY } = useScroll()
   const y = useTransform(scrollY, [0, 800], [0, 60])
 
   return (
-    <div className="relative overflow-hidden bg-[linear-gradient(180deg,#071a4f_0%,#0a3184_18%,#1257b8_34%,#0a80c4_48%,#0a9fc0_60%,#10928f_72%,#0c6c74_84%,#09415a_100%)] px-5 pb-48 md:pb-64 pt-32 text-center md:pt-36">
+    <div className="relative overflow-hidden bg-[linear-gradient(180deg,#071a4f_0%,#0a3184_18%,#1257b8_34%,#0a80c4_48%,#0a9fc0_60%,#10928f_72%,#0c6c74_84%,#09415a_100%)] px-5 pb-32 md:pb-64 pt-32 text-center md:pt-36">
       <motion.div style={{ y }}>
         <motion.h1 {...rise(0.15)} className="mx-auto mt-4 max-w-5xl text-[clamp(2rem,11vw,3rem)] font-medium leading-[1.05] tracking-tight md:text-7xl lg:text-8xl">Ready to grow with Growthernship?</motion.h1>
         <motion.p {...rise(0.3)} className="mx-auto mt-6 max-w-2xl text-lg text-white/85 md:text-xl">Real projects. Real teams. Real growth. A paid, work-from-home internship for students and fresh graduates.</motion.p>
 
-      <div className="mt-16 space-y-14">
+      <div className="mt-14 max-md:mx-auto max-md:grid max-md:max-w-xs max-md:grid-cols-4 max-md:justify-items-center max-md:gap-y-12 md:mt-16 md:space-y-14">
         {rows.map((tiles, row) => (
-          <ul key={row} className={`mx-auto flex items-start justify-between ${row === 0 ? 'max-w-6xl md:px-4' : 'max-w-[17rem] md:max-w-xl lg:max-w-3xl'}`}>
+          <ul key={row} className={`mx-auto flex max-md:contents items-start justify-between ${row === 0 ? 'max-w-6xl md:px-4' : 'max-w-[17rem] md:max-w-xl lg:max-w-3xl'}`}>
             {tiles.map((tile, i) => (
-              <motion.li key={tile.label} className="w-12 min-[360px]:w-14 md:w-24" initial={{ opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: 1, rotate: tile.tilt, y: tile.drop }} transition={{ type: 'spring', delay: 0.55 + row * 0.15 + Math.abs(i - (tiles.length - 1) / 2) * 0.09 }}>
+              <motion.li key={tile.label} className="w-12 min-[360px]:w-14 md:w-24" initial={{ opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: 1, rotate: wide ? tile.tilt : 0, y: wide ? tile.drop : 0 }} transition={{ type: 'spring', delay: 0.55 + row * 0.15 + Math.abs(i - (tiles.length - 1) / 2) * 0.09 }}>
                 <motion.div animate={{ y: [0, -10, 0] }} transition={{ duration: 3 + (i % 3), repeat: Infinity, ease: 'easeInOut' }}>
                   <Tile label={tile.label} color={tile.color} pattern={tile.pattern} />
                 </motion.div>
