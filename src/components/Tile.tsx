@@ -19,7 +19,11 @@ export function Tile({ label, color, pattern }: TileData) {
       aria-label={label}
       onPointerEnter={(e) => e.pointerType === 'mouse' && setShow(true)}
       onPointerLeave={(e) => e.pointerType === 'mouse' && setShow(false)}
-      onClick={() => setShow(true)}
+      onClick={() => {
+        setShow(true)
+        // di layar sentuh, nama ikon hilang sendiri
+        if (!matchMedia('(hover: hover)').matches) setTimeout(() => setShow(false), 1800)
+      }}
       onFocus={() => setShow(true)}
       onBlur={() => setShow(false)}
       whileHover={{ scale: 1.14 }}
