@@ -1,3 +1,4 @@
+import { motion } from 'motion/react'
 import { missions, values } from '../data'
 import { PixelArt } from './PixelArt'
 import { Reveal } from './Reveal'
@@ -38,10 +39,10 @@ export function Nova() {
         <h3 className="text-2xl font-bold">Misi</h3>
         <ul className="mt-8 grid gap-10 md:grid-cols-3">
           {missions.map((mission, i) => (
-            <li key={mission} className="border-t border-border pt-5 text-muted">
+            <motion.li key={mission} initial={{ opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.5, delay: i * 0.1 }} className="border-t border-border pt-5 text-muted">
               <span className="mb-2 block text-3xl font-extrabold text-primary">0{i + 1}</span>
               {mission}
-            </li>
+            </motion.li>
           ))}
         </ul>
       </Reveal>
