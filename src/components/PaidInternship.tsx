@@ -29,11 +29,11 @@ export function PaidInternship() {
         <motion.div initial="rest" animate="rest" whileHover="hover" className="relative overflow-hidden rounded-3xl bg-linear-to-br from-[#0a3184] via-[#1257b8] to-[#10807a] p-6 pb-36 text-center md:p-10 md:pb-28 xl:pb-10">
           <h3 className="text-2xl font-extrabold md:text-3xl">YouthGrowth Ventures</h3>
           <ul className="mt-8 flex flex-wrap justify-center gap-4 md:gap-3 lg:gap-4">
-            {paid.map(({ Icon, title }) => (
-              <li key={title} className="flex w-[calc(50%-0.5rem)] flex-col last:w-full md:w-[calc(20%-0.6rem)] md:last:w-[calc(20%-0.6rem)] lg:w-40 lg:last:w-40 items-center gap-3 rounded-2xl bg-background/50 p-5 md:p-3 lg:p-5 text-sm font-medium transition-transform hover:-translate-y-2">
+            {paid.map(({ Icon, title }, i) => (
+              <motion.li key={title} initial={{ opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.5, delay: i * 0.08 }} whileHover={{ y: -8, transition: { duration: 0.2, delay: 0 } }} className="flex w-[calc(50%-0.5rem)] flex-col last:w-full md:w-[calc(20%-0.6rem)] md:last:w-[calc(20%-0.6rem)] lg:w-40 lg:last:w-40 items-center gap-3 rounded-2xl bg-background/50 p-5 md:p-3 lg:p-5 text-sm font-medium">
                 <Icon className="size-8 text-primary" />
                 {title}
-              </li>
+              </motion.li>
             ))}
           </ul>
           <p className="mt-6 text-sm text-white/80">Syarat dan ketentuan Paid Internship berlaku.</p>
