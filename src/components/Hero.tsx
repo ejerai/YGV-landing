@@ -20,13 +20,16 @@ const rows: (TileData & { tilt: number; drop: number })[][] = [
   ],
 ]
 
-// HP: ikon tersusun rapi. Tablet ke atas: berantakan
+// tablet ke atas memakai susunan lebar
 const media = '(min-width: 768px)'
 const watch = (notify: () => void) => {
   const query = matchMedia(media)
   query.addEventListener('change', notify)
   return () => query.removeEventListener('change', notify)
 }
+
+// geser acak khusus HP [samping, turun], supaya tidak berbaris
+const scatter = [[-4, -6], [6, 22], [-6, -10], [4, 14], [8, 12], [-5, -8], [6, 24], [-6, 2]]
 
 const rise = (delay: number) => ({
   initial: { opacity: 0, y: 30 },
@@ -49,7 +52,7 @@ export function Hero() {
         {rows.map((tiles, row) => (
           <ul key={row} className={`mx-auto flex max-md:contents items-start justify-between ${row === 0 ? 'max-w-6xl md:px-4' : 'max-w-[17rem] md:max-w-xl lg:max-w-3xl'}`}>
             {tiles.map((tile, i) => (
-              <motion.li key={tile.label} className="w-12 min-[360px]:w-14 md:w-24" initial={{ opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: 1, rotate: wide ? tile.tilt : 0, y: wide ? tile.drop : 0 }} transition={{ type: 'spring', delay: 0.55 + row * 0.15 + Math.abs(i - (tiles.length - 1) / 2) * 0.09 }}>
+              <motion.li key={tile.label} className="w-12 min-[360px]:w-14 md:w-24" initial={{ opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: 1, rotate: tile.tilt, x: wide ? 0 : scatter[row * 5 + i][0], y: wide ? tile.drop : scatter[row * 5 + i][1] }} transition={{ type: 'spring', delay: 0.55 + row * 0.15 + Math.abs(i - (tiles.length - 1) / 2) * 0.09 }}>
                 <motion.div animate={{ y: [0, -10, 0] }} transition={{ duration: 3 + (i % 3), repeat: Infinity, ease: 'easeInOut' }}>
                   <Tile label={tile.label} color={tile.color} pattern={tile.pattern} />
                 </motion.div>

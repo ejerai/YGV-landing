@@ -6,6 +6,9 @@ export type TileData = { label: string; color: string; pattern: string[] }
 // ketebalan 3D: salinan bentuk yang sama, digeser serong dan digelapkan
 const depth = [10, 8, 6, 4, 2]
 
+// warna sisi dihitung langsung, karena Safari iOS mengabaikan filter CSS pada bagian SVG
+const shade = (hex: string) => `#${[1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.4).toString(16).padStart(2, '0')).join('')}`
+
 export function Tile({ label, color, pattern }: TileData) {
   const [show, setShow] = useState(false)
 
@@ -32,7 +35,7 @@ export function Tile({ label, color, pattern }: TileData) {
       className="relative mx-auto block size-12 cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-white min-[360px]:size-14 md:size-20"
     >
       <svg viewBox="0 0 58 58" aria-hidden="true" className="size-full overflow-visible" fill="currentColor">
-        <g className="brightness-[.4]">
+        <g fill={shade(color)}>
           {depth.map((d) => (
             <g key={d} transform={`translate(${d} ${d})`}>{shape}</g>
           ))}
