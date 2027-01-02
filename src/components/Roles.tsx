@@ -19,7 +19,6 @@ export function Roles() {
     return () => window.removeEventListener('pick-role', pick)
   }, [])
  
-  // wait pick role animation for section position
   useEffect(() => {
     if (!picked) return
     const timer = setTimeout(() => document.getElementById(`role-${picked.role}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 600)
@@ -39,8 +38,8 @@ export function Roles() {
       <p className="my-6 text-center text-muted">{active.about}</p>
       <AnimatePresence mode="wait">
         <motion.ul key={active.name} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.25 }} className="flex flex-wrap justify-center gap-5">
-          {active.roles.map(([name, task, learn]) => (
-            <motion.li key={name} id={`role-${name}`} whileHover={{ y: -8 }} className="w-full md:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.85rem)]">
+          {active.roles.map(([name, task, learn], i) => (
+            <motion.li key={name} id={`role-${name}`} initial={{ opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.5, delay: (i % 3) * 0.08 }} whileHover={{ y: -8, transition: { duration: 0.2, delay: 0 } }} className="w-full md:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.85rem)]">
               <GlowBorder active={picked?.role === name}>
                 <div className="flex h-full flex-col items-center text-center">
                   <h3 className="text-lg font-bold">{name}</h3>
